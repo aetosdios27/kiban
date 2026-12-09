@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T14:49:26+00:00",
+  "generated_at": "2026-12-09T17:09:22+00:00",
   "engine": {
     "version": "0.2.0",
     "commit": "2464100e5833c43342af75c97ea362f5c52692f6",
@@ -301,7 +301,7 @@
     "lib_tests": 422,
     "crash_seeds_per_pr": 128,
     "crashes_per_seed": 4,
-    "nightly_seeds_total": 40800000,
+    "nightly_seeds_total": 41600000,
     "nightly_run_ids": [
       "39015322052",
       "39110250327",
@@ -353,7 +353,8 @@
       "47518163150",
       "47647406551",
       "47833588488",
-      "48083421483"
+      "48083421483",
+      "48355252180"
     ]
   },
   "examples": {
