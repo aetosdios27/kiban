@@ -19,64 +19,6 @@ const VERSION: u32 = 1;
 pub const MANIFEST_NAME: &str = "MANIFEST";
 pub const MAX_LEVEL: u32 = 1_000;
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn checksummed_manifest_rejects_every_single_bit_flip() {
-        let encoded = Manifest::fresh().encode();
-        for i in 0..encoded.len() {
-            for bit in 0..8 {
-                let mut bad = encoded.clone();
-                bad[i] ^= 1 << bit;
-                assert!(
-                    Manifest::decode(&bad).is_err(),
-                    "accepted bit flip at {i}/{bit}"
-                );
-            }
-        }
-    }
-    #[test]
-    fn legacy_manifest_and_new_envelope_roundtrip() {
-        let manifest = Manifest::fresh();
-        assert_eq!(
-            Manifest::decode(&manifest.encode_legacy()).unwrap(),
-            manifest
-        );
-        assert_eq!(Manifest::decode(&manifest.encode()).unwrap(), manifest);
-    }
-    #[test]
-    fn duplicate_file_identity_is_rejected_globally() {
-        for tables in [
-            vec![TableRef {
-                level: 0,
-                number: 1,
-            }],
-            vec![
-                TableRef {
-                    level: 1,
-                    number: 2,
-                },
-                TableRef {
-                    level: 1,
-                    number: 3,
-                },
-                TableRef {
-                    level: 2,
-                    number: 2,
-                },
-            ],
-        ] {
-            let manifest = Manifest {
-                next_file_number: 10,
-                tables,
-                ..Manifest::fresh()
-            };
-            assert!(Manifest::decode(&manifest.encode()).is_err());
-        }
-    }
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct TableRef {
     pub level: u32,
@@ -291,5 +233,63 @@ impl Manifest {
 
     pub fn max_level(&self) -> Option<u32> {
         self.tables.last().map(|t| t.level)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn checksummed_manifest_rejects_every_single_bit_flip() {
+        let encoded = Manifest::fresh().encode();
+        for i in 0..encoded.len() {
+            for bit in 0..8 {
+                let mut bad = encoded.clone();
+                bad[i] ^= 1 << bit;
+                assert!(
+                    Manifest::decode(&bad).is_err(),
+                    "accepted bit flip at {i}/{bit}"
+                );
+            }
+        }
+    }
+    #[test]
+    fn legacy_manifest_and_new_envelope_roundtrip() {
+        let manifest = Manifest::fresh();
+        assert_eq!(
+            Manifest::decode(&manifest.encode_legacy()).unwrap(),
+            manifest
+        );
+        assert_eq!(Manifest::decode(&manifest.encode()).unwrap(), manifest);
+    }
+    #[test]
+    fn duplicate_file_identity_is_rejected_globally() {
+        for tables in [
+            vec![TableRef {
+                level: 0,
+                number: 1,
+            }],
+            vec![
+                TableRef {
+                    level: 1,
+                    number: 2,
+                },
+                TableRef {
+                    level: 1,
+                    number: 3,
+                },
+                TableRef {
+                    level: 2,
+                    number: 2,
+                },
+            ],
+        ] {
+            let manifest = Manifest {
+                next_file_number: 10,
+                tables,
+                ..Manifest::fresh()
+            };
+            assert!(Manifest::decode(&manifest.encode()).is_err());
+        }
     }
 }

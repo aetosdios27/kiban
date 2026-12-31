@@ -1,4 +1,6 @@
-# Kiban
+# Kiban v1
+
+This is the first Kiban. The current engine is [here](https://github.com/aetosdios27/kiban-omega).
 
 Kiban is an embedded LSM-tree key-value storage engine written in Rust. It stores
 ordered byte keys and byte values and targets Linux. **v0.2.0 is an early public
@@ -8,23 +10,14 @@ See [architecture](ARCHITECTURE.md) for the current invariants and [the changelo
 
 ## Installation
 
-These are the release installation commands. Use the Git dependency after the
-`v0.2.0` tag is pushed:
+Use the Git dependency:
 
 ```toml
 [dependencies]
-kiban = { git = "https://github.com/aetosdios27/kiban", tag = "v0.2.0" }
+kiban = { git = "https://github.com/aetosdios27/kiban-v1", tag = "v0.2.0" }
 ```
 
-Crates.io installation becomes available only after publication succeeds. Check
-the [crate listing](https://crates.io/crates/kiban) for publication status before
-running:
-
-```sh
-cargo add kiban
-```
-
-Until the tag/publication is available, build from a local checkout. Runtime
+Runtime
 builds have no non-optional dependencies; Loom is optional testing support.
 
 ## Usage
